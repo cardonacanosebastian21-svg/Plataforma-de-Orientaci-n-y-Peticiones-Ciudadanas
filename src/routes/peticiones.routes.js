@@ -49,7 +49,7 @@ router.post("/generar", async (req, res) => {
 
     return res.json({
       ok: true,
-      mensaje: "Solicitud recibida correctamente.",
+      mensaje: resultadoN8n.mensaje || "Solicitud recibida correctamente.",
       modo: resultadoN8n.modo || "n8n",
       estado: resultadoN8n.estado || "recibida",
       linkDocumento: resultadoN8n.linkDocumento || null

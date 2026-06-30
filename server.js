@@ -30,14 +30,27 @@ app.get("/", (req, res) => {
 });
 
 app.get("/estado", (req, res) => {
+  const n8nConfigurado = Boolean(process.env.N8N_WEBHOOK_PETICION);
+
   res.json({
     estado: "activo",
     app: APP_NAME,
     entorno: APP_ENV,
     modulo: 5,
     semana: 10,
-    clase: 46,
-    mensaje: "Base del proyecto creada correctamente"
+    clase: 50,
+    mensaje: "Base del proyecto creada correctamente",
+    integraciones: {
+      n8n: n8nConfigurado ? "configurado" : "mock (sin N8N_WEBHOOK_PETICION)",
+      deepseek: process.env.AI_PROVIDER || "mock",
+      googleDocs: process.env.GOOGLE_DOCS_ENABLED === "true" ? "habilitado" : "documentado",
+      telegram: process.env.TELEGRAM_BOT_TOKEN ? "configurado" : "pendiente"
+    },
+    rutas: {
+      formulario: "/peticion.html",
+      generarPeticion: "POST /api/peticiones/generar",
+      estado: "/estado"
+    }
   });
 });
 
