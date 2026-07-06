@@ -44,7 +44,15 @@ El archivo .env (junto con su inclusión en .gitignore) es el encargado de prote
 Se probó la ruta de diagnóstico del sistema: /api/v1/status (o la ruta correspondiente a la verificación de disponibilidad).
 
 ¿Qué respondió `/estado`?
-El endpoint respondió un estado exitoso: {"status": "online", "code": 200} (o "OK"), indicando que el servidor está activo y escuchando peticiones.
+{
+  "estado": "activo",
+  "app": "Plataforma de Orientación y Peticiones Ciudadanas",
+  "entorno": "development",
+  "modulo": 5,
+  "semana": 10,
+  "clase": 46,
+  "mensaje": "Base del proyecto creada correctamente"
+}
 
 ## Evidencia
 
